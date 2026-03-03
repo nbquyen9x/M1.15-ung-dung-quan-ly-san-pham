@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><!DOCTYPE html>
+        <html lang="vi">
+        <head>
+        <meta charset="UTF-8">
+        <title>Luxury Inventory Management</title>
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --surface-dark: #1e1e1e; /* Màu ghi đậm cho các box */
+            --accent-gold: #ffb300; /* Điểm nhấn màu hổ phách sang trọng */
+            --accent-teal: #00e5ff; /* Điểm nhấn xanh ngọc cho nút sửa */
+            --danger-red: #ff5252;
+            --text-bright: #ffffff;
+            --text-dim: #a0a0a0;
+            --border-glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            /* Đổi sang màu ghi đen sâu với hiệu ứng gradient nhẹ */
+            background: radial-gradient(circle at top, #2c2c2c 0%, #121212 100%);
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+            color: var(--text-bright);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        h2 {
+            font-weight: 200;
+            font-size: 36px;
+            letter-spacing: 6px;
+            color: var(--text-bright);
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            /* Hiệu ứng bóng chữ mờ ảo */
+            text-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+
+        /* Box nhập liệu màu ghi xám sang trọng */
+        .input-wrapper {
+            width: 600px;
+            background: var(--surface-dark);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid var(--border-glass);
+            box-sizing: border-box;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #editArea {
+            border: 1px solid var(--accent-gold);
+            background: #252525; /* Sáng hơn một chút để phân biệt */
+        }
+
+        input[type="text"] {
+            flex: 1;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 12px 15px;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--accent-gold);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-left: auto;
+        }
+
+        button {
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 25px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 100px;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background: #ffe082;
+            box-shadow: 0 0 15px rgba(255, 179, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Container danh sách màu Gunmetal */
+        .container {
+            background: var(--surface-dark);
+            border-radius: 12px;
+            width: 650px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+            border: 1px solid var(--border-glass);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #111;
+            color: var(--accent-gold);
+            text-align: left;
+            padding: 20px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #333;
+        }
+
+        td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #2a2a2a;
+            font-size: 15px;
+            color: var(--text-dim);
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-bright);
+        }
+
+        /* Nút hành động nổi bật trên nền ghi */
+        .btn-edit {
+            background: transparent;
+            color: var(--accent-teal);
+            border: 1px solid var(--accent-teal);
+            padding: 6px 15px;
+            min-width: 70px;
+        }
+
+        .btn-delete {
+            background: transparent;
+            color: var(--danger-red);
+            border: 1px solid var(--danger-red);
+            padding: 6px 15px;
+            min-width: 70px;
+        }
+
+        .btn-edit:hover { background: var(--accent-teal); color: #000; }
+        .btn-delete:hover { background: var(--danger-red); color: #fff; }
+
+        .count-text {
+            padding: 20px;
+            text-align: center;
+            font-size: 11px;
+            color: #666;
+            background: #181818;
+            border-top: 1px solid #2a2a2a;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+<h2>ỨNG DỤNG QUẢN LÝ SẢN PHẨM</h2>
+
+<div class="input-wrapper">
+    <input type="text" id="newProductName" placeholder="Nhập tên sản phẩm mới...">
+    <div class="button-group">
+        <button onclick="addProduct()">Thêm mới</button>
+    </div>
+</div>
+
+<div id="editArea" class="input-wrapper" style="display:none;">
+    <input type="text" id="editProductName" placeholder="Sửa tên sản phẩm...">
+    <div class="button-group">
+        <button onclick="saveEdit()">Cập nhật</button>
+        <button onclick="cancelEdit()" style="background:#95a5a6; border-color: #95a5a6;">Hủy bỏ</button>
+    </div>
+</div>
+
+<div class="container">
+    <div id="displayArea"></div>
+</div>
+
+<script>
+    // Khởi tạo mảng sản phẩm
+    let products = ["iPhone 15 Pro Max", "Samsung Galaxy S24 Ultra", "Macbook Pro M3", "iPad Air 5"];
+    let editIndex = -1;
+
+    // Hàm hiển thị danh sách
+    function showAllProducts() {
+        let content = "<table>";
+        content += "<tr><th style='width: 50px'>#</th><th>SẢN PHẨM</th><th style='text-align:right'>HÀNH ĐỘNG</th></tr>";
+
+        for (let i = 0; i < products.length; i++) {
+            content += "<tr>";
+            content += "<td>" + (i + 1) + "</td>";
+            content += "<td><span style='font-weight: 500'>" + products[i] + "</span></td>";
+            content += "<td style='text-align:right'>";
+            content += "<button class='btn-edit' onclick='editProduct(" + i + ")'>Sửa</button> ";
+            content += "<button class='btn-delete' onclick='deleteProduct(" + i + ")'>Xoá</button>";
+            content += "</td></tr>";
+        }
+        content += "</table>";
+        content += "<div class='count-text'>HIỆN CÓ " + products.length + " MẶT HÀNG TRONG KHO</div>";
+
+        document.getElementById("displayArea").innerHTML = content;
+    }
+
+    // Hàm thêm sản phẩm
+    function addProduct() {
+        let nameInput = document.getElementById("newProductName");
+        let name = nameInput.value;
+        if (name.trim() === "") {
+            alert("Vui lòng nhập tên sản phẩm!");
+            return;
+        }
+        products.push(name.trim());
+        nameInput.value = "";
+        showAllProducts();
+    }
+
+    // Hàm kích hoạt chế độ sửa
+    function editProduct(index) {
+        editIndex = index;
+        let editArea = document.getElementById("editArea");
+        editArea.style.display = "flex";
+        document.getElementById("editProductName").value = products[index];
+        // Cuộn lên đầu trang nhẹ nhàng để người dùng thấy box sửa
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Hàm lưu sau khi sửa
+    function saveEdit() {
+        let newName = document.getElementById("editProductName").value;
+        if (newName.trim() !== "") {
+            products[editIndex] = newName.trim();
+            cancelEdit();
+            showAllProducts();
+        }
+    }
+
+    // Hàm hủy chế độ sửa
+    function cancelEdit() {
+        document.getElementById("editArea").style.display = "none";
+        editIndex = -1;
+    }
+
+    // Hàm xoá sản phẩm
+    function deleteProduct(index) {
+        if (confirm("Xác nhận gỡ bỏ sản phẩm: " + products[index] + "?")) {
+            products.splice(index, 1);
+            showAllProducts();
+        }
+    }
+
+    // Chạy hiển thị lần đầu
+    showAllProducts();
+</script>
+
+</body>
+</html></title>
+</head>
+<body>
+
+</body>
+</html>
